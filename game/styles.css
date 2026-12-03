@@ -1,0 +1,40 @@
+/* Ember Coast Grand Prix — page shell. The game itself is drawn on the canvas;
+   this only centres it on a dark page and keeps it fitted to the window. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0c101a;
+  color: #dbe6f2;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+#game {
+  width: min(1280px, 100vw);
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  border-radius: 0;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+  background: #1d2b4a;
+  cursor: pointer;
+}
+.hint {
+  margin: 0;
+  padding: 8px 0 0;
+  font-size: 13px;
+  color: #8fa3b5;
+  text-align: center;
+}
+/* At exactly game height the canvas fills the viewport; hide the hint line
+   so screenshots are the game alone. */
+@media (max-height: 860px) {
+  .hint { display: none; }
+}
